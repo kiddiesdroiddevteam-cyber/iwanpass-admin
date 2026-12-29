@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Logo from '../public/images/vector1.png';
 import { DashboardItem } from './dashboard/dashboardItem';
-import { Squares2X2Icon, ArrowUpTrayIcon, CircleStackIcon } from '@heroicons/react/24/solid'
+import { KeyIcon } from '@heroicons/react/24/outline'
 import { ViewProfile } from './dashboard/ViewProfile';
 import { HugeiconsIcon } from '@hugeicons/react'
 import { DashboardSquare01Icon, Upload04Icon, DatabaseIcon, StudentsIcon } from '@hugeicons/core-free-icons'
@@ -23,10 +23,15 @@ const dashboardData = [
         icon: <HugeiconsIcon icon={DatabaseIcon} className="w-6 h-6 mr-2 text-[#525866] group-hover:text-[rgba(6,91,255,1)]" />,
         link: "/questions"
     },
-     {
+    {
         name: "Students",
         icon: <HugeiconsIcon icon={StudentsIcon} className="w-6 h-6 mr-2 text-[#525866] group-hover:text-[rgba(6,91,255,1)]" />,
         link: "/students"
+    },
+    {
+        name: "Exam access",
+        icon: <KeyIcon className="w-6 h-6 mr-2 text-[#525866] group-hover:text-[rgba(6,91,255,1)]" />,
+        link: "/access"
     }
 ]
 export const DashbaordComponent = () => {

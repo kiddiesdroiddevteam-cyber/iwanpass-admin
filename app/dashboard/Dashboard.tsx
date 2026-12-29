@@ -34,28 +34,37 @@ const recentActivities = [
 ]
 
 export const Dashboard = async () => {
-  const [totalUsersData, activeUsersData, totalPracticeTestsData] = await Promise.all([
-    getTotalUsers(),
-    getActiveUsers(),
-    getTotalPracticeTests(),
-  ]);
+  let totalUsersData: Awaited<ReturnType<typeof getTotalUsers>> | null = null;
+  let activeUsersData: Awaited<ReturnType<typeof getActiveUsers>> | null = null;
+  let totalPracticeTestsData: Awaited<ReturnType<typeof getTotalPracticeTests>> | null = null;
+  let metricsUnavailable = false;
+
+  try {
+    [totalUsersData, activeUsersData, totalPracticeTestsData] = await Promise.all([
+      getTotalUsers(),
+      getActiveUsers(),
+      getTotalPracticeTests(),
+    ]);
+  } catch {
+    metricsUnavailable = true;
+  }
 
   const cardData = [
     {
       bg: "rgba(6,91,255,0.3)",
-      number: totalUsersData.totalUsers.toLocaleString(),
+      number: totalUsersData?.totalUsers.toLocaleString() ?? "—",
       text: "Total Users",
       icon: <HugeiconsIcon icon={BookOpen02Icon} style={{ color: "rgb(6,91,255)" }} className="w-6 h-6" />
     },
     {
       bg: "rgba(56, 199, 147, 0.3)",
-      number: activeUsersData.activeUsers.toLocaleString(),
+      number: activeUsersData?.activeUsers.toLocaleString() ?? "—",
       text: "Active Students",
       icon: <HugeiconsIcon icon={StudentsIcon} style={{ color: "#38C793" }} className="w-6 h-6" />
     },
     {
       bg: "rgba(242, 174, 64, 0.3)",
-      number: totalPracticeTestsData.totalPracticeTests.toLocaleString(),
+      number: totalPracticeTestsData?.totalPracticeTests.toLocaleString() ?? "—",
       text: "Practice Tests",
       icon: <HugeiconsIcon icon={Target01Icon} style={{ color: "#F2AE40" }} className="w-6 h-6" />
     },
@@ -82,6 +91,12 @@ export const Dashboard = async () => {
 
           <Header text="Dashboard Overview" />
           <Paragraph text="Welcome back! Here's what's happening with your exam platform." />
+
+          {metricsUnavailable && (
+            <p role="alert" className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+              Dashboard metrics are unavailable. Check that <code>NEXT_PUBLIC_BEARER_TOKEN</code> is set to a valid API token in your local environment.
+            </p>
+          )}
 
           <section className="mt-6">
             <div className="flex gap-4 flex-wrap">
